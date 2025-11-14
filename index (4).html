@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica de Administración (Interactiva)</title>
+    
+    <style>
+        /* --- Reseteo y Estilos Globales --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f8ff;
+            color: #333;
+            display: flex; /* <-- Importante para el layout */
+            height: 100vh;
+            overflow: hidden; /* Evita el scroll en el body */
+        }
+        h2 {
+            color: #004a99;
+            border-bottom: 2px solid #007BFF;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            color: #0056b3;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        p, li {
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* --- Barra de Navegación (Sidebar) --- */
+        nav {
+            width: 280px;
+            background-color: #0d254c;
+            color: #ffffff;
+            height: 100vh;
+            overflow-y: auto; /* Scroll si hay muchos enlaces */
+            padding: 20px;
+            flex-shrink: 0; /* Evita que se encoja */
+        }
+        nav .nav-header {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        nav .nav-header h1 {
+            font-size: 1.2rem;
+            border-bottom: 1px solid #ffffff44;
+            padding-bottom: 15px;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            font-size: 1.1rem;
+            margin: 5px 0;
+            padding: 12px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        nav ul li:hover {
+            background-color: #007BFF;
+            transform: translateX(5px);
+        }
+        nav ul li.active {
+            background-color: #007BFF;
+            font-weight: bold;
+        }
+
+        /* --- Área de Contenido Principal --- */
+        main {
+            flex-grow: 1; /* Ocupa el espacio restante */
+            height: 100vh;
+            overflow-y: auto; /* Permite scroll SÓLO en esta área */
+            padding: 40px;
+        }
+
+        /* --- Páginas de Contenido (Ocultas por defecto) --- */
+        .content-page {
+            display: none; /* JS las mostrará */
+            animation: fadeIn 0.5s;
+        }
+        .content-page.active {
+            display: block; /* Muestra la página activa */
+        }
+
+        /* --- Portada Especial --- */
+        #portada {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: calc(100% - 80px); /* Ajusta al padding */
+        }
+        #portada h1, #portada h2, #portada p {
+            margin: 10px 0;
+        }
+        #portada h1 { color: #004a99; font-size: 1.4rem; }
+        #portada h2 { color: #333; font-size: 2rem; }
+        #portada p { font-size: 1.2rem; }
+        
+        .bibliography li {
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        /* Animación de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* --- Responsive Design (Móvil) --- */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column; /* Apila nav y main */
+                overflow: visible;
+            }
+            nav {
+                width: 100%;
+                height: auto; /* Altura automática */
+                position: relative;
+            }
+            main {
+                height: auto; /* Altura automática */
+                overflow-y: visible;
+                padding: 20px;
+            }
+            #portada {
+                height: 80vh; /* Altura en móvil */
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-header">
+            <h1>ÍNDICE</h1>
+        </div>
+        <ul>
+            <li class="active" data-target="portada">Portada</li>
+            <li data-target="intro">Introducción</li>
+            <li data-target="concepto">Concepto</li>
+            <li data-target="objetivos">Objetivos</li>
+            <li data-target="importancia">Importancia</li>
+            <li data-target="funciones">Funciones</li>
+            <li data-target="teorias">Teorías y Autores</li>
+            <li data-target="aplicaciones">Aplicaciones</li>
+            <li data-target="conclusion">Conclusión</li>
+            <li data-target="bibliografia">Bibliografía</li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="portada" class="content-page active">
+            <h1>BENEMÉRITA UNIVERSIDAD AUTÓNOMA DE CHIAPAS</h1>
+            <h1>FACULTAD DE CONTADURÍA Y ADMINISTRACION C-I</h1>
+            <p>LIC. EN CONTADURÍA</p>
+            <h2>UNIDAD DE COMPETENCIA: ADMINISTRACION</h2>
+            <p><strong>ALUMNO:</strong> HERNÁNDEZ SÁNCHEZ JORGE ALEXANDER</p>
+            <p><strong>GRADO Y GRUPO:</strong> 1º E</p>
+            <p><strong>DOCENTE:</strong> MÉNDEZ OVANDO VÍCTOR MANUEL</p>
+        </section>
+
+        <section id="intro" class="content-page">
+            <h2>Introducción</h2>
+            <p>La Administración es una de las disciplinas más importantes dentro del ámbito social y empresarial, ya que permite organizar y coordinar de manera eficiente los recursos humanos, materiales, financieros y tecnológicos de una organización.</p>
+            <p>Su objetivo principal es alcanzar las metas establecidas utilizando los recursos disponibles de la forma más efectiva posible.</p>
+            <p>A lo largo del tiempo, la administración ha evolucionado desde métodos tradicionales centrados en la eficiencia del trabajo, hasta modelos modernos que incluyen la innovación, la motivación del personal y el uso de la tecnología.</p>
+            <p>Esta materia enseña a planificar, organizar, dirigir y controlar actividades, promoviendo el liderazgo, la toma de decisiones y el trabajo en equipo.</p>
+            <p>Estudiar Administración es fundamental porque sus principios se aplican en todos los ámbitos de la vida: en empresas, instituciones públicas, escuelas e incluso en el manejo personal.</p>
+            <p>En resumen, la administración es una herramienta esencial para lograr el orden, la productividad y el éxito en cualquier tipo de organización o proyecto.</p>
+            <p>A lo largo del tiempo, la administración ha evolucionado significativamente, adaptándose a los cambios sociales, económicos y tecnológicos que han transformado la manera en que se producen bienes y servicios.</p>
+            <p>Desde las primeras civilizaciones, donde ya existían formas primitivas de organización y planificación, hasta las modernas corporaciones globales del siglo XXI, la administración ha sido una herramienta indispensable para mantener el orden, la productividad y la competitividad.</p>
+            <p>En el ámbito empresarial, la administración cumple un papel central en la toma de decisiones, la planificación estratégica y la dirección de los equipos de trabajo.</p>
+            <p>Su aplicación permite diseñar estructuras organizacionales adecuadas, establecer políticas internas, definir responsabilidades y optimizar los procesos operativos.</p>
+            <p>Además, fomenta la innovación, la motivación del personal y el desarrollo sostenible, factores que actualmente son determinantes para el éxito y la permanencia en un entorno global cada vez más competitivo.</p>
+            <p>Los estudios administrativos también han incorporado aportes de distintas áreas del conocimiento, como la economía, la psicología, la sociología, la ingeniería y la filosofía, lo que demuestra su carácter interdisciplinario.</p>
+            <p>Este enfoque integral le otorga a la administración una gran capacidad de adaptación y renovación constante, respondiendo a las necesidades cambiantes de la sociedad y de las organizaciones modernas.</p>
+        </section>
+
+        <section id="concepto" class="content-page">
+            <h2>Concepto de Administración</h2>
+            <p>La Administración es una ciencia social que estudia la mejor manera de planificar, organizar, dirigir y controlar los recursos de una organización con el fin de alcanzar objetivos determinados de manera eficiente y eficaz.</p>
+            <p>Se encarga de coordinar el esfuerzo humano, aprovechar los recursos materiales, financieros y tecnológicos, y lograr que las actividades se realicen de forma ordenada, económica y productiva.</p>
+            <p>La administración está presente en todo tipo de organizaciones: empresas privadas, instituciones públicas, escuelas, hospitales, e incluso en la vida cotidiana, ya que todos realizamos tareas de planeación, organización y control sin darnos cuenta.</p>
+            <p>Además, es una disciplina dinámica, porque evoluciona con la sociedad, la tecnología y las necesidades del entorno.</p>
+            <p>Su estudio permite tomar decisiones acertadas, resolver problemas y mejorar los procesos dentro de cualquier institución.</p>
+            <p>Se define por sus funciones principales, que son la planeación, organización, dirección y control, aplicadas para lograr metas a través del uso de personas y otros recursos.</p>
+            <p>El término administración proviene del latín <em>ad</em> (hacia, dirección) y <em>minister</em> (subordinación o servicio), lo que literalmente significa “servir o dirigir hacia”.</p>
+            <p>Esta raíz etimológica refleja la esencia del concepto: la administración implica guiar y coordinar los recursos y las personas hacia el logro de un fin común.</p>
+            <p>No se trata únicamente de mandar o controlar, sino de orientar, planear, supervisar y motivar de manera estratégica para lograr resultados concretos.</p>
+            <p>Desde una perspectiva técnica, la administración puede definirse como el proceso continuo y sistemático que comprende diversas funciones: planeación, organización, dirección y control.</p>
+            <ul>
+                <li>La <strong>planeación</strong> consiste en establecer los objetivos y las estrategias necesarias para alcanzarlos.</li>
+                <li>La <strong>organización</strong> se enfoca en estructurar y distribuir los recursos y las tareas de manera adecuada.</li>
+                <li>La <strong>dirección</strong> implica guiar, motivar y comunicar al personal para ejecutar los planes establecidos.</li>
+                <li>El <strong>control</strong> se ocupa de evaluar los resultados, compararlos con los objetivos y corregir desviaciones.</li>
+            </ul>
+            <p>Estos cuatro elementos conforman el llamado proceso administrativo, que constituye el núcleo de toda práctica de gestión moderna.</p>
+            
+            <h3>Definiciones de Autores:</h3>
+            <ul>
+                <li><strong>Henri Fayol:</strong> “prever, organizar, mandar, coordinar y controlar”.</li>
+                <li><strong>George R. Terry:</strong> “el logro de objetivos predeterminados mediante el esfuerzo humano coordinado”.</li>
+                <li><strong>Koontz y O’Donnell:</strong> “la dirección de un grupo de personas hacia el cumplimiento de un propósito común”.</li>
+                <li><strong>Idalberto Chiavenato:</strong> “el proceso de planear, organizar, dirigir y controlar el uso de los recursos para alcanzar objetivos organizacionales con eficiencia y eficacia”.</li>
+            </ul>
+
+            <h3>Ciencia y Arte</h3>
+            <p>Es importante resaltar que la administración es tanto una ciencia como un arte.</p>
+            <ul>
+                <li>Es <strong>ciencia</strong> porque se apoya en principios, leyes y métodos que pueden estudiarse y aplicarse sistemáticamente.</li>
+                <li>Es <strong>arte</strong> porque requiere creatividad, intuición y habilidades interpersonales para guiar a las personas y tomar decisiones acertadas.</li>
+            </ul>
+
+            <h3>Principales características</h3>
+            <ul>
+                <li><strong>Universalidad:</strong> se aplica en todo tipo de organizaciones.</li>
+                <li><strong>Especificidad:</strong> tiene métodos y principios propios.</li>
+                <li><strong>Unidad temporal:</strong> todas sus funciones se ejecutan de manera continua.</li>
+                <li><strong>Jerarquía:</strong> implica niveles de autoridad y responsabilidad.</li>
+                <li><strong>Flexibilidad:</strong> puede adaptarse a distintas circunstancias.</li>
+            </ul>
+
+            <h3>Carácter interdisciplinario</h3>
+            <p>La administración no actúa de forma aislada; se nutre de diversas ciencias que enriquecen su práctica:</p>
+            <ul>
+                <li><strong>Economía:</strong> para comprender los mercados, los costos y la rentabilidad.</li>
+                <li><strong>Psicología:</strong> para motivar y entender el comportamiento de los trabajadores.</li>
+                <li><strong>Sociología:</strong> para analizar las relaciones humanas y la cultura organizacional.</li>
+                <li><strong>Contabilidad y Finanzas:</strong> para controlar los recursos.</li>
+                <li><strong>Derecho:</strong> para asegurar el marco legal.</li>
+            </ul>
+        </section>
+
+        <section id="objetivos" class="content-page">
+            <h2>Objetivos de la Administración</h2>
+            <p>La Administración tiene como finalidad lograr que las organizaciones alcancen sus metas de la mejor forma posible, utilizando de manera adecuada todos los recursos con los que cuentan: humanos, materiales, financieros y tecnológicos.</p>
+            <ol>
+                <li><strong>Alcanzar metas organizacionales:</strong> Cumplir los propósitos establecidos de forma eficiente (con el menor uso de recursos) y eficaz (logrando el resultado).</li>
+                <li><strong>Aprovechar los recursos disponibles:</strong> Utilizar de manera adecuada los recursos (humanos, materiales, financieros, tecnológicos) para obtener el máximo rendimiento y evitar desperdicios.</li>
+                <li><strong>Coordinar y motivar al personal:</strong> Procurar una buena comunicación, cooperación y ambiente laboral.</li>
+                <li><strong>Facilitar la toma de decisiones:</strong> Proporcionar información y herramientas para elegir las mejores estrategias.</li>
+                <li><strong>Incrementar la productividad y competitividad:</strong> Promover la mejora continua, la innovación y la calidad.</li>
+                <li><strong>Adaptarse a los cambios del entorno:</strong> Responder con eficacia a los avances tecnológicos, cambios económicos o sociales.</li>
+                <li><strong>Impulsar el desarrollo humano y organizacional:</strong> Buscar el bienestar, la capacitación y el crecimiento personal de los empleados.</li>
+                <li><strong>Lograr la eficiencia organizacional:</strong> Obtener los mejores resultados posibles utilizando la menor cantidad de recursos.</li>
+                <li><strong>Alcanzar la eficacia en el cumplimiento de metas:</strong> Cumplir con los objetivos propuestos.</li>
+                <li><strong>Coordinar los recursos de manera racional y ordenada:</strong> Organizar los recursos para que trabajen de forma armónica.</li>
+                <li><strong>Garantizar la estabilidad, el equilibrio y la permanencia:</strong> Adaptarse a las transformaciones sin perder el rumbo.</li>
+                <li><strong>Impulsar la productividad y la competitividad:</strong> Lograr que los recursos generen más resultados y destacar frente a otros.</li>
+            </ol>
+        </section>
+
+        <section id="importancia" class="content-page">
+            <h2>Importancia de la Administración</h2>
+            <p>La Administración es una parte fundamental en toda organización, ya que permite coordinar los esfuerzos de las personas y los recursos disponibles para alcanzar los objetivos de manera eficiente.</p>
+            <p>Su importancia radica en que da orden, estructura y dirección a las actividades, evitando el desorden y el desperdicio.</p>
+            <p>La Administración es esencial porque:</p>
+            <ul>
+                <li><strong>1. Permite el orden y control en las actividades:</strong> Establece procesos organizados que facilitan la coordinación de tareas.</li>
+                <li><strong>2. Ayuda a lograr metas y mantener la estabilidad:</strong> Orienta los esfuerzos hacia objetivos comunes.</li>
+                <li><strong>3. Favorece la organización del personal y los recursos:</strong> Define responsabilidades y distribuye tareas.</li>
+                <li><strong>4. Incrementa la eficiencia, la calidad y la productividad:</strong> Optimiza el uso del tiempo y mejora los procesos.</li>
+                <li><strong>5. Se aplica en cualquier ámbito:</strong> Presente en la familia, escuela, empresa o gobierno.</li>
+                <li><strong>6. Mejora la toma de decisiones:</strong> Proporciona información y métodos para elegir las mejores estrategias.</li>
+                <li><strong>7. Promueve el trabajo en equipo y la comunicación:</strong> Fomenta la colaboración y mejora el ambiente laboral.</li>
+                <li><strong>8. Contribuye al desarrollo y adaptación al cambio:</strong> Ayuda a las organizaciones a enfrentar los retos del entorno.</li>
+                <li><strong>9. Impulsa el crecimiento económico y social:</strong> Genera empleo, bienestar y progreso.</li>
+                <li><strong>10. Garantiza el uso racional de los recursos:</strong> Evita el desperdicio.</li>
+                <li><strong>11. Facilita la innovación y la mejora continua:</strong> Permite analizar resultados y aplicar cambios.</li>
+                <li><strong>12. Contribuye a la satisfacción del cliente:</strong> Garantiza productos o servicios de calidad.</li>
+            </ul>
+        </section>
+
+        <section id="funciones" class="content-page">
+            <h2>Funciones del Proceso Administrativo</h2>
+            <p>El proceso administrativo es el conjunto de fases, etapas o funciones que permiten a las organizaciones planear, ejecutar y evaluar todas sus actividades para alcanzar los objetivos propuestos de manera eficiente.</p>
+            <p>Forman un ciclo continuo y se dividen en dos fases: <strong>mecánica</strong> (planeación y organización) y <strong>dinámica</strong> (dirección y control).</p>
+
+            <h3>1. Planeación</h3>
+            <p>Consiste en definir metas, establecer estrategias y determinar las acciones necesarias para lograr los objetivos. Es determinar anticipadamente qué se va a hacer, cómo, cuándo y quién lo hará.</p>
+            <p><em>Ejemplo: planear las ventas o la producción de una empresa.</em></p>
+            
+            <h3>2. Organización</h3>
+            <p>Significa asignar tareas, dividir responsabilidades y estructurar el trabajo. Tiene como propósito estructurar y coordinar los recursos humanos y materiales para ejecutar los planes.</p>
+            <p><em>Ejemplo: crear departamentos, organigramas o cargos dentro de una institución.</em></p>
+            
+            <h3>3. Dirección</h3>
+            <p>Implica guiar, motivar y coordinar al personal para que cumpla con las metas establecidas. Se encarga de guiar, supervisar e influir positivamente en los colaboradores.</p>
+            <p><em>Ejemplo: liderazgo, comunicación y trabajo en equipo.</em></p>
+            
+            <h3>4. Control</h3>
+            <p>Se encarga de supervisar y evaluar los resultados obtenidos, compararlos con los estándares establecidos y corrigiendo errores cuando sea necesario.</p>
+            <p><em>Ejemplo: medir el rendimiento o revisar el cumplimiento de metas.</em></p>
+        </section>
+
+        <section id="teorias" class="content-page">
+            <h2>Principales Teorías y Autores de la Administración</h2>
+            <p>La Administración ha evolucionado con el tiempo gracias a los aportes de distintos pensadores que estudiaron cómo mejorar el trabajo, la productividad y las relaciones humanas.</p>
+            <ul>
+                <li><strong>Frederick Taylor:</strong> Propuso la <strong>Administración Científica</strong>, enfocada en la eficiencia del trabajo y la optimización de tareas.</li>
+                <li><strong>Henri Fayol:</strong> Estableció las <strong>funciones administrativas</strong> (planear, organizar, dirigir, coordinar y controlar) y los principios clásicos de la administración.</li>
+                <li><strong>Max Weber:</strong> Introdujo la <strong>teoría de la burocracia</strong>, basada en normas claras, jerarquías definidas y racionalidad.</li>
+                <li><strong>Elton Mayo:</strong> Destacó la importancia de las <strong>relaciones humanas</strong> y la motivación en el trabajo (Escuela de las Relaciones Humanas).</li>
+                <li><strong>Ludwig von Bertalanffy:</strong> Desarrolló la <strong>teoría general de sistemas</strong>, que ve a la organización como un todo integrado (un sistema) que interactúa con su entorno.</li>
+                <li><strong>Peter Drucker:</strong> Impulsó la <strong>Administración por Objetivos (APO)</strong>, enfatizando la planeación participativa.</li>
+            </ul>
+            <p>Gracias a ellos, la administración actual combina eficiencia, estructura, relaciones humanas y visión global, adaptándose a los retos modernos.</p>
+        </section>
+
+        <section id="aplicaciones" class="content-page">
+            <h2>Aplicaciones de la Administración en la Vida Real</h2>
+            <p>La Administración no solo se aplica en grandes empresas, sino también en todos los aspectos de la vida cotidiana. Su función principal es ayudar a organizar, planificar y controlar los recursos para alcanzar los objetivos.</p>
+            <p>La administración se aplica en todos los ámbitos:</p>
+            <ul>
+                <li><strong>Empresas:</strong> Esencial para el éxito. Permite planear estrategias, coordinar al personal, controlar los recursos y tomar decisiones para mejorar la producción, ventas y atención al cliente.</li>
+                <li><strong>Escuelas:</strong> Ayuda a planificar y coordinar actividades académicas, horarios, recursos humanos y materiales para cumplir con el objetivo educativo.</li>
+                <li><strong>Gobierno:</strong> La administración pública se encarga de planear, organizar y ejecutar programas y servicios que beneficien a la población.</li>
+                <li><strong>Hogar:</strong> Se aplica dentro de la familia. Cada hogar necesita organizar el tiempo, los gastos y las actividades para mantener un equilibrio.</li>
+                <li><strong>Negocios propios:</strong> Los emprendedores la aplican para planear su negocio, organizar recursos, dirigir a su equipo y controlar los resultados.</li>
+            </ul>
+        </section>
+
+        <section id="conclusion" class="content-page">
+            <h2>CONCLUSIÓN</h2>
+            <p>La Administración es una herramienta fundamental para el crecimiento y éxito de toda organización, ya sea pública, privada, educativa o personal.</p>
+            <p>Gracias a ella, es posible planear, organizar, dirigir y controlar los recursos de manera eficiente para alcanzar los objetivos propuestos.</p>
+            <p>A lo largo del tiempo, la administración ha demostrado ser una disciplina dinámica y adaptable, que evoluciona según las necesidades de la sociedad, la tecnología y los cambios económicos.</p>
+            <p>Los aportes de grandes pensadores como Taylor, Fayol, Weber, Mayo y Bertalanffy han permitido construir una base sólida que combina la eficiencia, la organización, la motivación humana y la visión integral de los sistemas.</p>
+            <p>Además, la administración no solo se aplica en el ámbito empresarial, sino también en la vida cotidiana, al organizar tareas, administrar el tiempo y manejar los recursos personales.</p>
+            <p>De esta manera, contribuye al desarrollo personal, profesional y social, formando personas capaces de tomar decisiones responsables y de liderar proyectos con éxito.</p>
+        </section>
+
+        <section id="bibliografia" class="content-page">
+            <h2>BIBLIOGRAFÍA</h2>
+            <ul class="bibliography">
+                <li>https://www.mheducation.com.mx/introduccion-a-la-teoria-general-de-la-administracion-chiavenato.html</li>
+                <li>https://www.academia.edu/40682449/Henri_Fayol_Administracion_Industrial_y_General</li>
+                <li>https://www.mheducation.com/highered/product/administracion-una-perspectiva-global-y-empresarial-koontz-weihrich/M9786071509678.html</li>
+                <li>https://www.pearson.com/es-mx/educacion-superior/robbins-administracion.html</li>
+                <li>https://archive.org/details/principios-de-la-administracion-cientifica-taylor</li>
+                <li>https://www.fcede.es/economia-y-sociedad</li>
+                <li>https://archive.org/details/humanproblemsind00mayo</li>
+                <li>https://www.fcede.es/teoria-general-de-los-sistemas</li>
+            </ul>
+        </section>
+        
+    </main>
+
+    <script>
+        // Espera a que todo el contenido del DOM esté cargado
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Selecciona todos los enlaces de navegación y todas las páginas de contenido
+            const navLinks = document.querySelectorAll("nav ul li");
+            const contentPages = document.querySelectorAll(".content-page");
+
+            // Función para cambiar de página
+            function showPage(targetId) {
+                // 1. Ocultar todas las páginas
+                contentPages.forEach(page => {
+                    page.classList.remove("active");
+                });
+
+                // 2. Quitar la clase 'active' de todos los enlaces
+                navLinks.forEach(link => {
+                    link.classList.remove("active");
+                });
+
+                // 3. Mostrar la página seleccionada
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) {
+                    targetPage.classList.add("active");
+                }
+
+                // 4. Resaltar el enlace de navegación correspondiente
+                const activeLink = document.querySelector(`nav ul li[data-target="${targetId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add("active");
+                }
+            }
+
+            // Añadir un 'event listener' a cada enlace de navegación
+            navLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    // Obtiene el ID de la página del atributo 'data-target'
+                    const targetId = link.dataset.target;
+                    showPage(targetId);
+                });
+            });
+
+            // Opcional: Asegurarse de que la página de "portada" se muestre al inicio
+            // (Aunque ya lo hicimos con la clase 'active' en el HTML, esto es una doble seguridad)
+            showPage("portada");
+        });
+    </script>
+
+</body>
+</html>
